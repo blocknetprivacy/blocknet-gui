@@ -7,16 +7,30 @@ on:
   workflow_dispatch:
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - name: Run tests
+        run: npm test
+
   linux:
+    needs: test
     uses: ./.github/workflows/build-linux.yml
 
   macos:
+    needs: test
     uses: ./.github/workflows/build-macos.yml
 
   macos-x64:
+    needs: test
     uses: ./.github/workflows/build-macos-x64.yml
 
   windows:
+    needs: test
     uses: ./.github/workflows/build-windows.yml
 
   create-checksums:

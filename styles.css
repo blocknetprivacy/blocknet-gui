@@ -4046,6 +4046,7 @@ html.qr-scanning .qr-scan-overlay {
 }
 
 .speedup-modal-bg {
+  display: none;
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.8);
